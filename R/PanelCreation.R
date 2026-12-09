@@ -5,7 +5,7 @@
 # Read dataframes
 
 files <- list.files(
-  "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel",
+  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel",
   pattern = "\\.csv$",
   full.names = TRUE
 )
@@ -53,8 +53,9 @@ panel <- panel %>%
 # panel <- panel %>%
 #   left_join(gravity, by = c("Year" = "year"))
 
+# for year-community analysis
 panel <- panel %>%
-  left_join(dream_cross, by = c("Year", "ADM1_EN" = "Region", "ADM2_EN" = "District"))
+  left_join(dream_adm3, by = c("Year", "ADM1_EN" = "Region", "ADM2_EN" = "District", "ADM3_EN" = "Community"))
 
 panel <- panel %>%
   mutate(
@@ -80,19 +81,19 @@ panel <- panel %>%
   ) %>% 
   relocate(war_events, .before = 3)
 
-panel <- panel %>%
-  left_join(
-    extrade, by = c("Year", "ADM1_EN")
-    ) %>%
-  relocate(Exports.goods, .before = 5)
-
-panel <- panel %>%
-  relocate(Imports.goods, .before = 6)
+# panel <- panel %>%
+#   left_join(
+#     extrade, by = c("Year", "ADM1_EN")
+#     ) %>%
+#   relocate(Exports.goods, .before = 5)
+# 
+# panel <- panel %>%
+#   relocate(Imports.goods, .before = 6)
 
 panel <- panel %>%
   left_join(adm2_dist, by = "ADM2_EN")
 
-# write.csv(panel, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/panel.csv",
+# write.csv(panel, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/panel.csv",
 #            row.names = F)
 
 

@@ -6,6 +6,7 @@
 # Clear workspace
 rm(list = ls())
 
+
 # Load packages
 
 #install.packages("blackmarbler")
@@ -38,6 +39,7 @@ library(scales)
 library(zoo)
 library(pak)
 library(gt)
+library(fixest)
 library(gtsummary)
 library(ggplotify)
 library(patchwork)

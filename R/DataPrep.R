@@ -5,9 +5,9 @@
 # LOAD ADMINISTRATIVE BOUNDARIES
 ############################################################
 
-adm1 <- read_sf("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/DREAM/Shapefiles/ukr_admbnda_adm1_sspe_20240416.shp")
-adm2 <- read_sf("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/DREAM/Shapefiles/ukr_admbnda_adm2_sspe_20240416.shp")
-adm3 <- read_sf("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/DREAM/Shapefiles/ukr_admbnda_adm3_sspe_20240416.shp")
+adm1 <- read_sf("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/DREAM/Shapefiles/ukr_admbnda_adm1_sspe_20240416.shp")
+adm2 <- read_sf("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/DREAM/Shapefiles/ukr_admbnda_adm2_sspe_20240416.shp")
+adm3 <- read_sf("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/DREAM/Shapefiles/ukr_admbnda_adm3_sspe_20240416.shp")
 
 ############################################################
 # OPTIONAL: OLD PRE-2020 BOUNDARIES
@@ -16,8 +16,8 @@ adm3 <- read_sf("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/DREAM/Shapef
 # Only needed when harmonizing datasets based on the old
 # raion classification.
 
-# oldadm1 <- read_sf("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/OldShapefiles/geoBoundaries-UKR-ADM1-all/geoBoundaries-UKR-ADM1.shp")
-# oldadm2 <- read_sf("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/OldShapefiles/geoBoundaries-UKR-ADM2-all/geoBoundaries-UKR-ADM2.shp")
+# oldadm1 <- read_sf("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/OldShapefiles/geoBoundaries-UKR-ADM1-all/geoBoundaries-UKR-ADM1.shp")
+# oldadm2 <- read_sf("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/OldShapefiles/geoBoundaries-UKR-ADM2-all/geoBoundaries-UKR-ADM2.shp")
 
 ############################################################
 # KEEP ONLY CURRENT UKRAINIAN TERRITORY USED IN ANALYSIS
@@ -49,7 +49,7 @@ adm3 <- subset(adm3, select = -c(ADM3_UA, ADM3_RU, ADM3_PCODE, ADM2_UA, ADM2_RU,
 
 adm3_export <- sf::st_drop_geometry(adm3)
 
-# write.csv(adm3_export, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/adm3.csv",
+# write.csv(adm3_export, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/adm3.csv",
 #           row.names = F)
 
 ############################################################
@@ -73,7 +73,7 @@ adm_lookup <- adm3 %>%
 # EXPORT LOOKUP IF NEEDED
 ############################################################
 
-write.csv(adm_lookup,"C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/adm_lookup.csv", row.names = FALSE)
+write.csv(adm_lookup,"C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/adm_lookup.csv", row.names = FALSE)
 
 
 # ############################################################
@@ -154,18 +154,18 @@ write.csv(adm_lookup,"C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/adm_loo
 
 #### fDi Markets ####
 
-fDi <- read_excel("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/fDi/UAFDI.xlsx", 
+fDi <- read_excel("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/fDi/UAFDI.xlsx", 
                   col_names = T)
 
 fDi <- subset(fDi, select = -c(`Project month`, `Job Creation`, `Business function`))
 
-write.csv(fDi, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/fDi.csv",
+write.csv(fDi, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/fDi.csv",
           row.names = F)
 
 #### Loading FDI data from NBU ####
 # 1. Read total FDI, quarters
 nbu_inward_by_regions_q <- read_excel(
-  "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/NBU/Direct Investment in Ukraine_total_q.xlsx",
+  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/NBU/Direct Investment in Ukraine_total_q.xlsx",
   sheet = "Flows, inward, regions",
   col_names = TRUE) 
 
@@ -188,7 +188,7 @@ nbu_inward_by_regions_q <- nbu_inward_by_regions_q %>%
 
 # 1.1 Read total FDI, years
 nbu_inward_by_regions_y <- read_excel(
-  "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/NBU/Direct Investment in Ukraine_total_y.xlsx",
+  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/NBU/Direct Investment in Ukraine_total_y.xlsx",
   sheet = "Flows, inward, regions",
   col_names = TRUE)
 
@@ -207,7 +207,7 @@ nbu_inward_by_regions_y <- nbu_inward_by_regions_y %>%
 
 # 1.2 Read total FDI, flows by country, quarters
 nbu_inward_by_country_q <- read_excel(
-  "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/NBU/Direct Investment in Ukraine_total_q.xlsx",
+  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/NBU/Direct Investment in Ukraine_total_q.xlsx",
   sheet = "Flows, inward, countries",
   col_names = TRUE)
 
@@ -228,7 +228,7 @@ nbu_inward_by_country_q <- nbu_inward_by_country_q %>%
 
 # 1.2.1 Read total FDI, flows by country, years
 nbu_inward_by_country_y <- read_excel(
-  "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/NBU/Direct Investment in Ukraine_total_y.xlsx",
+  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/NBU/Direct Investment in Ukraine_total_y.xlsx",
   sheet = "Flows, inward, countries",
   col_names = TRUE)
 
@@ -253,7 +253,7 @@ nbu_inward_by_country_y <- nbu_inward_by_country_y %>%
 
 # 1.3 Read total FDI, flows by sector, quarterly
 nbu_inward_by_sector_q <- read_excel(
-  "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/NBU/Direct Investment in Ukraine_total_q.xlsx",
+  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/NBU/Direct Investment in Ukraine_total_q.xlsx",
   sheet = "Flows, inward, sectors",
   col_names = TRUE)
 
@@ -273,7 +273,7 @@ nbu_inward_by_sector_q <- nbu_inward_by_sector_q %>%
 
 # 1.3.1 Read total FDI, flows by sector, annually
 nbu_inward_by_sector_y <- read_excel(
-  "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/NBU/Direct Investment in Ukraine_total_y.xlsx",
+  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/NBU/Direct Investment in Ukraine_total_y.xlsx",
   sheet = "Flows, inward, sectors",
   col_names = TRUE)
 
@@ -289,7 +289,7 @@ nbu_inward_by_sector_y <- nbu_inward_by_sector_y %>%
 
 # 1.4 Read total outward FDI, positions by regions
 nbu_outward_by_regions_y <- read_excel(
-  "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/NBU/Direct Investment in Ukraine_total_y.xlsx",
+  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/NBU/Direct Investment in Ukraine_total_y.xlsx",
   sheet = "Positions, outward, regions",
   col_names = TRUE)
 
@@ -305,7 +305,7 @@ nbu_outward_by_regions_y <- nbu_outward_by_regions_y %>%
 
 # 1.5 Read total outward FDI, positions by countries
 nbu_outward_by_country_y <- read_excel(
-  "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/NBU/Direct Investment in Ukraine_total_y.xlsx",
+  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/NBU/Direct Investment in Ukraine_total_y.xlsx",
   sheet = "Positions, outward, countries",
   col_names = TRUE)
 
@@ -321,7 +321,7 @@ nbu_outward_by_country_y <- nbu_outward_by_country_y %>%
 
 # 1.6 Read total outward FDI, positions by sectors
 nbu_outward_by_sectors_y <- read_excel(
-  "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/NBU/Direct Investment in Ukraine_total_y.xlsx",
+  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/NBU/Direct Investment in Ukraine_total_y.xlsx",
   sheet = "Positions, outward, sectors",
   col_names = TRUE)
 
@@ -338,7 +338,7 @@ nbu_outward_by_sectors_y <- nbu_outward_by_sectors_y %>%
 #### DREAM ####
 
 file_list <- list.files(
-  path = "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/DREAM/Projects", 
+  path = "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/DREAM/Projects", 
   pattern = "*.xlsx", full.names = TRUE)
 
 dream <- map_dfr(file_list, ~{
@@ -483,7 +483,12 @@ dream <- dream %>%
   relocate(FundingSourceGroup, .before = 24)
 
 
+#--------------------
+# DREAM database ADM2
+#-----------------
+
 # collapse the project-level dataframe to a year-district dataframe with project counts
+# the date is not the scrape date but the date when the project was created.
 
 dream_cross <- dream %>%
   group_by(Year, Region, District) %>%
@@ -589,6 +594,9 @@ dream_cross <- dream %>%
     .groups = "drop"
   )
 
+#---------------------
+# Transition variables
+#---------------------
 
 # create transition variables
 
@@ -665,8 +673,122 @@ transition_counts <- dream_cross %>%
 dream_cross <- dream_cross %>%
   filter(!grepl(",", Region))
 
-# write.csv(  dream_cross,  "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/dream_cross.csv",
+# write.csv(  dream_cross,  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/dream_cross.csv",
 #   row.names = FALSE)
+
+#--------------------
+# DREAM database ADM3
+#--------------------
+
+# create ADM3 hromada (community) level data from dream
+
+dream_adm3 <- dream %>%
+  group_by(Year, Region, District, Community) %>%
+  summarise(
+    
+    project_count = n_distinct(`Project code`),
+    
+    # status
+    active_projects =
+      n_distinct(`Project code`[`Project status` == "active"]),
+    
+    complete_projects =
+      n_distinct(`Project code`[`Project status` == "complete"]),
+    
+    cancelled_projects =
+      n_distinct(`Project code`[`Project status` == "cancelled"]),
+    
+    pending_projects =
+      n_distinct(`Project code`[`Project status` == "pending"]),
+    
+    unsuccessful_projects =
+      n_distinct(`Project code`[`Project status` == "unsuccessful"]),
+    
+    # funding source group
+    local_funder_projects =
+      n_distinct(`Project code`[
+        FundingSourceGroup == "LocalFunders"
+      ]),
+    
+    institutional_funder_projects =
+      n_distinct(`Project code`[
+        FundingSourceGroup == "InstitutionalFunders"
+      ]),
+    
+    # funding form
+    grant_projects =
+      n_distinct(`Project code`[`Funding form` == "grant"]),
+    
+    loan_projects =
+      n_distinct(`Project code`[`Funding form` == "loan"]),
+    
+    contricution_projects =
+      n_distinct(`Project code`[`Funding form` == "contribution"]),
+    
+    # Type of assistance
+    financial_projects = 
+      n_distinct(`Project code`[`Type of assistance` == "financial support"]),
+    
+    nonfinancial_projects = 
+      n_distinct(`Project code`[`Type of assistance` == "non-financial support"]),
+    
+    non_andfin_projects =
+      n_distinct(`Project code`[`Type of assistance` == "financial support, non-financial support"]),
+    
+    #sectors
+    industry_trade_services_projects =
+      n_distinct(`Project code`[Sector == "Industry, Trade and Services"]),
+    
+    energy_extractives_projects =
+      n_distinct(`Project code`[Sector == "Energy and Extractives"]),
+    
+    transportation_projects =
+      n_distinct(`Project code`[Sector == "Transportation Services"]),
+    
+    water_sanitation_waste_projects =
+      n_distinct(`Project code`[Sector == "Water, Sanitation and Waste Mngmt"]),
+    
+    public_administration_projects =
+      n_distinct(`Project code`[Sector == "Public Administration"]),
+    
+    health_projects =
+      n_distinct(`Project code`[Sector == "Health Care"]),
+    
+    education_projects =
+      n_distinct(`Project code`[Sector == "Education"]),
+    
+    social_protection_projects =
+      n_distinct(`Project code`[Sector == "Social Protection"]),
+    
+    communications_it_projects =
+      n_distinct(`Project code`[Sector == "Communications and IT"]),
+    
+    agriculture_projects =
+      n_distinct(`Project code`[Sector == "Agriculture, Fishing, Foresty"]),
+    
+    financial_sector_projects =
+      n_distinct(`Project code`[Sector == "Financial Sector"]),
+    
+    other_sector_projects =
+      n_distinct(`Project code`[Sector == "Other"]),
+    
+    # financial aggregates
+    budget_total =
+      sum(`Overall estimated budget, ₴`, na.rm = TRUE),
+    
+    committed_total =
+      sum(`Committed funding, ₴`, na.rm = TRUE),
+    
+    contract_total =
+      sum(as.numeric(gsub("-", "", `Contract value, ₴`)), 
+          na.rm = TRUE),
+    
+    .groups = "drop"
+  )
+
+# write.csv(dream_adm3,  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/dream_adm3.csv",
+#           row.names = FALSE)
+
 
 # ======================
 # Independent variables
@@ -674,7 +796,7 @@ dream_cross <- dream_cross %>%
 
 #### IATI aid data ####
 
-iati <- read_xlsx("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/IATI/CountryDevFinData.xlsx")
+iati <- read_xlsx("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/IATI/CountryDevFinData.xlsx")
 
 iati <- iati[iati$ProviderOrganisationType== "10 - Government", ]
 
@@ -705,7 +827,7 @@ iati_sum <- iati_sum %>%
          IATITotal = as.numeric(gsub(",", "", IATITotal))
   )
 
-# write.csv(iati_sum, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/iati_sum.csv",
+# write.csv(iati_sum, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/iati_sum.csv",
 #           row.names = F)
 
 # ======================
@@ -714,7 +836,7 @@ iati_sum <- iati_sum %>%
 
 #### GDP ####
 # ADM0 - 1987-2024
-gdp <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/WBG/GDPWorldWBG.csv", 
+gdp <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/WBG/GDPWorldWBG.csv", 
                 check.names = FALSE, sep = ";")
 
 gdp$GDP <- gdp$GDP / 1000000
@@ -725,11 +847,11 @@ gdp <- gdp %>%
     ) %>%
   filter(Year >= 2000, Year <= 2026)
 
-# write.csv(gdp, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/gdp.csv",
+# write.csv(gdp, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/gdp.csv",
 #          row.names =F)
 
 # ADM1 - 2004-2021
-reggdp <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Ukrstat/GDPregionalUA.csv",
+reggdp <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Ukrstat/GDPregionalUA.csv",
                    check.names = FALSE, sep = ";")
 
 reggdp <- subset(reggdp, select = -c(Indicator, Economic_activity_type, Frequency, 
@@ -744,12 +866,19 @@ reggdp <- reggdp %>%
     values_to = "RegGDPUAH"
   )
 
-# write.csv(reggdp, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/reggdp.csv", 
+reggdp <- reggdp %>%
+  mutate(
+    ADM1 = recode(
+    ADM1,
+    "Ivano-Frankivska" = "Ivanofrankivska"
+  ))
+
+# write.csv(reggdp, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/reggdp.csv",
 #           row.names = F)
 
 #### Population ####
 
-language <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language//Whole Ukraine/LanguageUA.csv", 
+language <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language//Whole Ukraine/LanguageUA.csv", 
                      check.names = F, sep = ";")
 
 names(language)[1] <- "ADM1"
@@ -774,7 +903,7 @@ population <- language %>%
   filter(Language == "Total") %>%
   select(ADM1, Population2001 = `Population of the region, persons`)
 
-#write.csv(population, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/population.csv",
+#write.csv(population, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/population.csv",
 #          row.names = F)
 
 #### Language ####
@@ -816,14 +945,14 @@ language <- language %>%
     RussianPct = Russian
   )
 
-# write.csv(language, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/language.csv",
+# write.csv(language, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/language.csv",
 #          row.names = F)
 
 #### Population by nationality and language ####
 
 #### Vinnytska Oblast ####
 
-vinnytska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Vinnytska_PopLangNat.csv", 
+vinnytska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Vinnytska_PopLangNat.csv", 
                        sep = ";", header = T, stringsAsFactors = F)
 
 names(vinnytska)[1] <- "City"
@@ -946,7 +1075,7 @@ vinnytska <- vinnytska %>%
 
 #### Volynska Oblast #### 
 
-volynska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Volynska_PopLangNat.csv", 
+volynska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Volynska_PopLangNat.csv", 
                       sep = ";", header = T, stringsAsFactors = F)
 
 names(volynska)[1] <- "City"
@@ -1054,7 +1183,7 @@ volynska <- volynska %>%
 
 #### Dnipropetrovska ####
 
-dnipropetrovska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Dnipropetrovska_PopLangNat.csv", 
+dnipropetrovska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Dnipropetrovska_PopLangNat.csv", 
                      sep = ";", header = T, stringsAsFactors = F)
 
 names(dnipropetrovska)[1] <- "City"
@@ -1176,7 +1305,7 @@ dnipropetrovska <- dnipropetrovska %>%
 
 #### Donetska ####
 
-donetska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Donetska_PopLangNat.csv", 
+donetska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Donetska_PopLangNat.csv", 
                             sep = ";", header = T, stringsAsFactors = F)
 
 names(donetska)[1] <- "City"
@@ -1295,7 +1424,7 @@ donetska <- donetska %>%
 
 #### Zhytomyrska ####
 
-zhytomyrska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Zhytomyrska_PopLangNat.csv", 
+zhytomyrska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Zhytomyrska_PopLangNat.csv", 
                      sep = ";", header = T, stringsAsFactors = F)
 
 names(zhytomyrska)[1] <- "City"
@@ -1410,7 +1539,7 @@ zhytomyrska <- zhytomyrska %>%
 
 #### Zakarpatska ####
 
-zakarpatska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Zakarpatska_PopLangNat.csv", 
+zakarpatska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Zakarpatska_PopLangNat.csv", 
                         sep = ";", header = T, stringsAsFactors = F)
 
 names(zakarpatska)[1] <- "City"
@@ -1519,7 +1648,7 @@ zakarpatska <- zakarpatska %>%
 
 #### Zaporizka ####
 
-zaporizka <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Zaporizka_PopLangNat.csv", 
+zaporizka <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Zaporizka_PopLangNat.csv", 
                         sep = ";", header = T, stringsAsFactors = F)
 
 names(zaporizka)[1] <- "City"
@@ -1634,7 +1763,7 @@ zaporizka <- zaporizka %>%
 
 #### Ivano-Frankivska ####
 
-ivanofrankivska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/IvanoFrankivska_PopLangNat.csv", 
+ivanofrankivska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/IvanoFrankivska_PopLangNat.csv", 
                       sep = ";", header = T, stringsAsFactors = F)
 
 names(ivanofrankivska)[1] <- "City"
@@ -1744,7 +1873,7 @@ ivanofrankivska <- ivanofrankivska %>%
 
 #### Kyivska ####
 
-kyivska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Kyivska_PopLangNat.csv", 
+kyivska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Kyivska_PopLangNat.csv", 
                             sep = ";", header = T, stringsAsFactors = F)
 
 names(kyivska)[1] <- "City"
@@ -1867,7 +1996,7 @@ kyivska <- kyivska %>%
 
 #### Kirovohradska ####
 
-kirovohradska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Kirovohradska_PopLangNat.csv", 
+kirovohradska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Kirovohradska_PopLangNat.csv", 
                     sep = ";", header = T, stringsAsFactors = F)
 
 names(kirovohradska)[1] <- "City"
@@ -1980,7 +2109,7 @@ kirovohradska <- kirovohradska %>%
 
 #### Luhanska ####
 
-luhanska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Luhanska_PopLangNat.csv", 
+luhanska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Luhanska_PopLangNat.csv", 
                           sep = ";", header = T, stringsAsFactors = F)
 
 names(luhanska)[1] <- "City"
@@ -2098,7 +2227,7 @@ luhanska <- luhanska %>%
 
 #### Lvivska ####
 
-lvivska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Lvivska_PopLangNat.csv", 
+lvivska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Lvivska_PopLangNat.csv", 
                      sep = ";", header = T, stringsAsFactors = F)
 
 names(lvivska)[1] <- "City"
@@ -2216,7 +2345,7 @@ lvivska <- lvivska %>%
 
 #### Mykolaivska ####
 
-mykolaivska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Mykolaivska_PopLangNat.csv", 
+mykolaivska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Mykolaivska_PopLangNat.csv", 
                     sep = ";", header = T, stringsAsFactors = F)
 
 names(mykolaivska)[1] <- "City"
@@ -2327,7 +2456,7 @@ mykolaivska <- mykolaivska %>%
 
 #### Odeska ####
 
-odeska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Odeska_PopLangNat.csv", 
+odeska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Odeska_PopLangNat.csv", 
                         sep = ";", header = T, stringsAsFactors = F)
 
 names(odeska)[1] <- "City"
@@ -2490,7 +2619,7 @@ odeska <- odeska %>%
 
 #### Poltavska ####
 
-poltavska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Poltavska_PopLangNat.csv", 
+poltavska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Poltavska_PopLangNat.csv", 
                    sep = ";", header = T, stringsAsFactors = F)
 
 names(poltavska)[1] <- "City"
@@ -2608,7 +2737,7 @@ poltavska <- poltavska %>%
 
 #### Rivnenska ####
 
-rivnenska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Rivnenska_PopLangNat.csv", 
+rivnenska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Rivnenska_PopLangNat.csv", 
                       sep = ";", header = T, stringsAsFactors = F)
 
 names(rivnenska)[1] <- "City"
@@ -2716,7 +2845,7 @@ rivnenska <- rivnenska %>%
 
 #### Sumska ####
 
-sumska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Sumska_PopLangNat.csv", 
+sumska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Sumska_PopLangNat.csv", 
                       sep = ";", header = T, stringsAsFactors = F)
 
 names(sumska)[1] <- "City"
@@ -2828,7 +2957,7 @@ sumska <- sumska %>%
 
 #### Ternopilska #### 
 
-ternopilska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Ternopilska_PopLangNat.csv", 
+ternopilska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Ternopilska_PopLangNat.csv", 
                    sep = ";", header = T, stringsAsFactors = F)
 
 names(ternopilska)[1] <- "City"
@@ -2935,7 +3064,7 @@ ternopilska <- ternopilska %>%
 
 #### Kharkivska ####
 
-kharkivska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Kharkivska_PopLangNat.csv", 
+kharkivska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Kharkivska_PopLangNat.csv", 
                         sep = ";", header = T, stringsAsFactors = F)
 
 names(kharkivska)[1] <- "City"
@@ -3061,7 +3190,7 @@ kharkivska <- kharkivska %>%
 
 #### Khersonska ####
 
-khersonska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Khersonska_PopLangNat.csv", 
+khersonska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Khersonska_PopLangNat.csv", 
                        sep = ";", header = T, stringsAsFactors = F)
 
 names(khersonska)[1] <- "City"
@@ -3174,7 +3303,7 @@ khersonska <- khersonska %>%
 
 #### Khmelnytska ####
 
-khmelnytska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Khmelnytska_PopLangNat.csv", 
+khmelnytska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Khmelnytska_PopLangNat.csv", 
                        sep = ";", header = T, stringsAsFactors = F)
 
 names(khmelnytska)[1] <- "City"
@@ -3284,7 +3413,7 @@ khmelnytska <- khmelnytska %>%
 
 #### Cherkaska ####
 
-cherkaska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Cherkaska_PopLangNat.csv", 
+cherkaska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Cherkaska_PopLangNat.csv", 
                         sep = ";", header = T, stringsAsFactors = F)
 
 names(cherkaska)[1] <- "City"
@@ -3396,7 +3525,7 @@ cherkaska <- cherkaska %>%
 
 #### Chernivetska ####
 
-chernivetska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Chernivetska_PopLangNat.csv", 
+chernivetska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Chernivetska_PopLangNat.csv", 
                       sep = ";", header = T, stringsAsFactors = F)
 
 names(chernivetska)[1] <- "City"
@@ -3498,7 +3627,7 @@ chernivetska <- chernivetska %>%
 
 #### Chernihivska ####
 
-chernihivska <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Chernihivska_PopLangNat.csv", 
+chernihivska <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Chernihivska_PopLangNat.csv", 
                          sep = ";", header = T, stringsAsFactors = F)
 
 names(chernihivska)[1] <- "City"
@@ -3616,7 +3745,7 @@ chernihivska <- chernihivska %>%
 
 #### Kyiv ####
 
-kyiv <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Language/Kyiv_PopLangNat.csv", 
+kyiv <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Language/Kyiv_PopLangNat.csv", 
                          sep = ";", header = T, stringsAsFactors = F)
 
 names(kyiv)[1] <- "City"
@@ -3753,7 +3882,7 @@ poplangnat <- poplangnat %>%
 
 poplangnat <- subset(poplangnat, select = -c(pop_other, pop_rus, pop_ukr))
 
-# write.csv(poplangnat, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/poplangnat.csv",
+# write.csv(poplangnat, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/poplangnat.csv",
 #           row.names = F)
 
 # ========================
@@ -3763,7 +3892,7 @@ poplangnat <- subset(poplangnat, select = -c(pop_other, pop_rus, pop_ukr))
 #### Education ####
 
 education <- read.csv(
-  "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Census/Education/Education_oblast.csv",
+  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Census/Education/Education_oblast.csv",
   sep = ";",
   header = FALSE,
   skip = 2,
@@ -3802,20 +3931,20 @@ education$edu_secondary_rurPct <- education$edu_secondary_rur/1000
 
 education <- subset(education, select = -c(edu_high_rur, edu_high_urb, edu_secondary_urb, edu_secondary_rur))
 
-# write.csv(education, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/education.csv",
+# write.csv(education, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/education.csv",
 #           row.names = F)
 
 # ==================
 # Gravity Variables
 # ==================
 
-gravity19 <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Gravity/release_2.0_2015_2019.csv", 
+gravity19 <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Gravity/release_2.0_2015_2019.csv", 
                     sep = ";", header = T, stringsAsFactors = F)
-gravity14 <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Gravity/release_2.0_2010_2014.csv", 
+gravity14 <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Gravity/release_2.0_2010_2014.csv", 
                       sep = ";", header = T, stringsAsFactors = F)
-gravity09 <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Gravity/release_2.0_2005_2009.csv", 
+gravity09 <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Gravity/release_2.0_2005_2009.csv", 
                       sep = ";", header = T, stringsAsFactors = F)
-gravity04 <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Gravity/release_2.0_2000_2004.csv", 
+gravity04 <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Gravity/release_2.0_2000_2004.csv", 
                       sep = ";", header = T, stringsAsFactors = F)
 
 gravity <- bind_rows(gravity19, gravity14, gravity09, gravity04)
@@ -3834,14 +3963,14 @@ gravity <- subset(gravity, select = c(year, country_o, iso3_o, dynamic_code_o, c
 #                                        common_legal_origin, contiguity)
                   )
 
-# write.csv(gravity, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/gravity.csv",
+# write.csv(gravity, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/gravity.csv",
 #          row.names = F)
 
 #=============================
 #### Front line distance ####
 #=============================
 
-frontline <- st_read("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Figures/frontline.gpkg")
+frontline <- st_read("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Figures/frontline.gpkg")
 
 # Ensure same CRS
 adm2 <- st_transform(adm2, st_crs(frontline))
@@ -3857,7 +3986,7 @@ adm2_dist <- adm2 %>%
   st_drop_geometry() %>%
   select(ADM2_EN, dist_adm2_km)
 
-# st_write(adm2_dist, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/adm2_dist.csv",
+# st_write(adm2_dist, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/adm2_dist.csv",
 #          delete_dsn = T)
 
 # ADM3 distances
@@ -3873,7 +4002,7 @@ adm2_dist <- adm2 %>%
 # adm3 <- adm3 %>%
 #   left_join(adm2_dist, by = "ADM2_EN")
 
-# st_write(adm3, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/adm3.csv",
+# st_write(adm3, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/adm3.csv",
 #         delete_dsn = T)
 
 #============================
@@ -3881,18 +4010,32 @@ adm2_dist <- adm2 %>%
 #============================
 
 # Load viina data
-viina26 <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/VIINA/Data/event_info_latest_2026.csv")
-viina25 <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/VIINA/Data/event_info_latest_2025.csv")
-viina24 <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/VIINA/Data/event_info_latest_2024.csv")
-viina23 <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/VIINA/Data/event_info_latest_2023.csv")
-viina22 <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/VIINA/Data/event_info_latest_2022.csv")
+viina26 <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/VIINA/Data/event_info_latest_2026.csv")
+viina25 <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/VIINA/Data/event_info_latest_2025.csv")
+viina24 <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/VIINA/Data/event_info_latest_2024.csv")
+viina23 <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/VIINA/Data/event_info_latest_2023.csv")
+viina22 <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/VIINA/Data/event_info_latest_2022.csv")
 
 # Convert to sf object (replace "lon" and "lat" with your actual column names)
-viina26 <- st_as_sf(viina26, coords = c("longitude", "latitude"), crs = 4326)
-viina25 <- st_as_sf(viina25, coords = c("longitude", "latitude"), crs = 4326)
-viina24 <- st_as_sf(viina24, coords = c("longitude", "latitude"), crs = 4326)
-viina23 <- st_as_sf(viina23, coords = c("longitude", "latitude"), crs = 4326)
-viina22 <- st_as_sf(viina22, coords = c("longitude", "latitude"), crs = 4326)
+viina26 <- st_as_sf(viina26, coords = c("longitude", "latitude"), crs = 4326, remove = FALSE)
+viina25 <- st_as_sf(viina25, coords = c("longitude", "latitude"), crs = 4326, remove = FALSE)
+viina24 <- st_as_sf(viina24, coords = c("longitude", "latitude"), crs = 4326, remove = FALSE)
+viina23 <- st_as_sf(viina23, coords = c("longitude", "latitude"), crs = 4326, remove = FALSE)
+viina22 <- st_as_sf(viina22, coords = c("longitude", "latitude"), crs = 4326, remove = FALSE)
+
+viina22$Year <- 2022
+viina23$Year <- 2023
+viina24$Year <- 2024
+viina25$Year <- 2025
+viina26$Year <- 2026
+
+viina <- bind_rows(
+  viina22,
+  viina23,
+  viina24,
+  viina25,
+  viina26
+)
 
 # merge all years of VIINA together
 viina <- rbind(viina22, viina23, viina24, viina25, viina26)
@@ -4046,7 +4189,7 @@ viina <- viina %>%
 #   group_by(ADM1_NAME) %>%
 #   summarise(events = n(), .groups = "drop")
 # 
-# write.csv(viina_counts_adm1, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/viina_count_adm1.csv",
+# write.csv(viina_counts_adm1, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/viina_count_adm1.csv",
 #           row.names = F)
 
 viina <- viina %>%
@@ -4066,7 +4209,13 @@ viina_count_adm2 <- viina %>%
   group_by(ADM2_NAME) %>%
   summarise(events = n(), .groups = "drop")
 
-# write.csv(viina_count_adm2, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/viina_count_adm2.csv",
+
+viina_count_adm3 <- viina %>%
+  st_drop_geometry() %>%
+  group_by(ADM3_NAME) %>%
+  summarise(events = n(), .groups = "drop")
+
+# write.csv(viina_count_adm2, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/viina_count_adm2.csv",
 #           row.names = F)
 
 adm1_plot <- adm1 %>%
@@ -4136,7 +4285,7 @@ adm1_plot$events[is.na(adm1_plot$events)] <- 0
 # External Trade of Goods
 #========================
 
-extrade <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/Ukrstat/ExtTradeGoodsUA.csv", 
+extrade <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/Ukrstat/ExtTradeGoodsUA.csv", 
                      sep = ",", header = T, stringsAsFactors = F)
 
 extrade <- extrade %>%
@@ -4164,7 +4313,7 @@ extrade <- extrade %>%
     Imports.goods = `Imports of goods`
   )
 
-# write.csv(extrade, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/extrade.csv",
+# write.csv(extrade, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/extrade.csv",
 #           row.names = F)
 
 
@@ -4172,17 +4321,17 @@ extrade <- extrade %>%
 # No. enterprises with custom brokerage activities
 #=================================================
 
-customs <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/DataGovUA/customsbrokers.csv", 
+customs <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/DataGovUA/customsbrokers.csv", 
                     sep = ",", header = T, stringsAsFactors = F)
 
 #================================================
 # No. enterprises who operate storage warehouses
 #================================================
 
-warehouse <- read.csv("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/DataGovUA/customswarehouses.csv", 
+warehouse <- read.csv("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/DataGovUA/customswarehouses.csv", 
                     sep = ",", header = T, stringsAsFactors = F)
 
-brokers <- read_excel("C:/Users/wiedmann4/Dropbox/Ukraine Investment/Data/DataGovUA/customsbrokers.xlsx")
+brokers <- read_excel("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Data/DataGovUA/customsbrokers.xlsx")
 
 # translating Ukrainian headers
 
@@ -4452,7 +4601,7 @@ warehouse <- subset(warehouse, select= c(enterpriseName,enterpriseId,authorizati
                                          facilityAreaVolume,ADM1_EN))
 
 
-write.csv(warehouse, "C:/Users/wiedmann4/Dropbox/Ukraine Investment/Temp/Panel/warehouse.csv",
+write.csv(warehouse, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/warehouse.csv",
                      row.names = F)
 
 #==================
