@@ -1,0 +1,45 @@
+---
+title: "Abstract_NEPS"
+output: html_document
+date: "2026-12-14"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Financing Recovery: The Geography of Project Creation in Wartime Ukraine
+
+**Sarah Langlotz¹, Martin Ottmann², Theresa Wiedmann¹**
+
+¹ Georg-August University Göttingen  
+² University of Birmingham
+
+**Corresponding author:** Theresa Wiedmann  
+theresa.wiedmann@uni-goettingen.de
+
+**December 2026**
+
+**Preliminary draft: Please do not share**
+
+**Extended Abstract submitted to the 26th Jan Tinbergen Peace Science Conference**
+
+---
+
+Russia's full-scale invasion of Ukraine has caused unprecedented destruction while triggering an unprecedented mobilization of recovery resources. Yet an important question remains unanswered: what explains the geographic allocation of recovery projects during an ongoing war? Using newly assembled project-level data, we find that short-run increases in local conflict intensity are associated with fewer newly created recovery projects, while communities closer to the frontline experience systematically more project creation. This pattern suggests that recovery project creation responds less to attacks occurring throughout Ukraine and more to communities' sustained exposure to the frontline. Understanding these allocation patterns is important because recovery projects shape not only immediate recovery outcomes but also the future geography of economic development.
+
+This paper examines the geographic allocation of newly created recovery projects in wartime Ukraine. We construct a novel geocoded panel of more than 16,000 unique project ideas between 2023 and 2026, using web-scraped data from Ukraine's Digital Restoration Ecosystem for Accountable Management (DREAM). We combine these data with geocoded conflict events from VIINA, monthly frontline information from DeepStateMap, and subnational economic, demographic, infrastructural, and political indicators.
+
+We ask what drives project creation across Ukrainian hromadas: wartime destruction and conflict exposure, or broader economic, political, and strategic considerations? Our analysis examines the role of local conflict intensity, frontline proximity, infrastructure needs, economic conditions, and other regional characteristics.
+
+By shifting the focus from aggregate aid and financing flows to the creation and geographic distribution of individual recovery projects, the paper contributes to a growing literature on economic recovery in conflict-affected settings.
+
+---
+
+### Acknowledgments
+
+We thank the Pump Prime Funding Grant from the Institute of Data and AI (IDAI) at the University of Birmingham for funding the data preparation of this study.
+
+For their helpful comments, we thank Andreas Fuchs, Oleksii Hamaniuk, Felix Rösel, Olga Pindyuk, and the participants at two internal seminars at Göttingen University.
+
+We used AI tools for language editing.

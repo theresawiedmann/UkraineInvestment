@@ -1,0 +1,19 @@
+# Large data and temporary files
+Data/
+Temp/
+Shapefiles/
+*.RData
+*.RDataTmp*
+.Rhistory
+.Rproj.user/
+
+# LaTeX temporary files
+*.aux
+*.log
+*.synctex.gz
+
+# Separate colleague repository
+ukraine_financing_reconstruction/
+
+# Dropbox system files
+desktop.ini
