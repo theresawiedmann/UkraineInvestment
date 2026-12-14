@@ -47,7 +47,10 @@ adm3 <- subset(adm3, select = -c(ADM3_UA, ADM3_RU, ADM3_PCODE, ADM2_UA, ADM2_RU,
                                  ADM1_UA, ADM1_RU, ADM1_PCODE, ADM0_UA, ADM0_RU, ADM0_PCODE, 
                                  date, validOn, validTo))
 
-adm3_export <- sf::st_drop_geometry(adm3)
+# write.csv(sf::st_drop_geometry(adm3), "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/adm3.csv",
+#           row.names = FALSE)
+
+#adm3_export <- sf::st_drop_geometry(adm3)
 
 # write.csv(adm3_export, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/adm3.csv",
 #           row.names = F)
@@ -356,11 +359,30 @@ dream <- map_dfr(file_list, ~{
 dream <- subset(dream, select = -c(`Link to Portal`, `Initiator type`, `Project author`, Initiator, `Management body`, 
                                    Implementer, Balancer, `Locality type`, `Strategic documents`, `Legal basis`,
                                    `Shelter type`, `Canteen type`, `MOS Facility`, `MOH Facility`, `RDDP code`))
+# turn the date var into YearMoth and Year and Month vars
+# range: 2023-09-2026-02 (30 unique months available)
 
 dream <- dream %>%
   mutate(
-    Year = as.integer(substr(Date, 1, 4))
+    Year = as.integer(substr(Date, 1, 4)),
+    Month = as.integer(substr(Date, 6, 7)),
+    YearMonth = paste0(Year, "-", sprintf("%02d", Month))
   )
+
+# plot project creation over time
+
+# dream %>%
+#   count(YearMonth) %>%
+#   ggplot(aes(x = YearMonth, y = n, group = 1)) +
+#   geom_line() +
+#   theme_minimal() +
+#   labs(
+#     x = "Month",
+#     y = "Projects",
+#     title = "Projects by month"
+#   ) +
+#   theme(axis.text.x = element_text(angle = 90))
+
 
 projects_changed <- dream %>%
   group_by(`Project code`) %>%
@@ -435,14 +457,6 @@ projectstatus <- dream %>%
   ) %>%
   arrange(`Project status`, desc(n_projects))
 
-dream <- dream %>%
-  mutate(
-    Date = as.Date(Date),
-    Year = as.integer(format(Date, "%Y")),
-    Month = format(Date, "%Y-%m")
-  )
-
-
 # Sort funding sources in two groups
 
 # Create a list of all region and district names
@@ -481,7 +495,6 @@ dream <- dream %>%
 
 dream <- dream %>%
   relocate(FundingSourceGroup, .before = 24)
-
 
 #--------------------
 # DREAM database ADM2
@@ -673,7 +686,7 @@ transition_counts <- dream_cross %>%
 dream_cross <- dream_cross %>%
   filter(!grepl(",", Region))
 
-# write.csv(  dream_cross,  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/dream_cross.csv",
+# write.csv(sf::st_drop_geometry(dream_cross),  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/dream_cross.csv",
 #   row.names = FALSE)
 
 #--------------------
@@ -683,7 +696,19 @@ dream_cross <- dream_cross %>%
 # create ADM3 hromada (community) level data from dream
 
 dream_adm3 <- dream %>%
-  group_by(Year, Region, District, Community) %>%
+  mutate(
+    Community = sub(",.*$", "", Community)
+  )
+
+dream_adm3 <- dream_adm3 %>%
+  group_by(
+    Year,
+    Month,
+    YearMonth,
+    Region,
+    District,
+    Community
+  ) %>%
   summarise(
     
     project_count = n_distinct(`Project code`),
@@ -726,51 +751,82 @@ dream_adm3 <- dream %>%
       n_distinct(`Project code`[`Funding form` == "contribution"]),
     
     # Type of assistance
-    financial_projects = 
-      n_distinct(`Project code`[`Type of assistance` == "financial support"]),
+    financial_projects =
+      n_distinct(`Project code`[
+        `Type of assistance` == "financial support"
+      ]),
     
-    nonfinancial_projects = 
-      n_distinct(`Project code`[`Type of assistance` == "non-financial support"]),
+    nonfinancial_projects =
+      n_distinct(`Project code`[
+        `Type of assistance` == "non-financial support"
+      ]),
     
     non_andfin_projects =
-      n_distinct(`Project code`[`Type of assistance` == "financial support, non-financial support"]),
+      n_distinct(`Project code`[
+        `Type of assistance` ==
+          "financial support, non-financial support"
+      ]),
     
-    #sectors
+    # sectors
     industry_trade_services_projects =
-      n_distinct(`Project code`[Sector == "Industry, Trade and Services"]),
+      n_distinct(`Project code`[
+        Sector == "Industry, Trade and Services"
+      ]),
     
     energy_extractives_projects =
-      n_distinct(`Project code`[Sector == "Energy and Extractives"]),
+      n_distinct(`Project code`[
+        Sector == "Energy and Extractives"
+      ]),
     
     transportation_projects =
-      n_distinct(`Project code`[Sector == "Transportation Services"]),
+      n_distinct(`Project code`[
+        Sector == "Transportation Services"
+      ]),
     
     water_sanitation_waste_projects =
-      n_distinct(`Project code`[Sector == "Water, Sanitation and Waste Mngmt"]),
+      n_distinct(`Project code`[
+        Sector == "Water, Sanitation and Waste Mngmt"
+      ]),
     
     public_administration_projects =
-      n_distinct(`Project code`[Sector == "Public Administration"]),
+      n_distinct(`Project code`[
+        Sector == "Public Administration"
+      ]),
     
     health_projects =
-      n_distinct(`Project code`[Sector == "Health Care"]),
+      n_distinct(`Project code`[
+        Sector == "Health Care"
+      ]),
     
     education_projects =
-      n_distinct(`Project code`[Sector == "Education"]),
+      n_distinct(`Project code`[
+        Sector == "Education"
+      ]),
     
     social_protection_projects =
-      n_distinct(`Project code`[Sector == "Social Protection"]),
+      n_distinct(`Project code`[
+        Sector == "Social Protection"
+      ]),
     
     communications_it_projects =
-      n_distinct(`Project code`[Sector == "Communications and IT"]),
+      n_distinct(`Project code`[
+        Sector == "Communications and IT"
+      ]),
     
     agriculture_projects =
-      n_distinct(`Project code`[Sector == "Agriculture, Fishing, Foresty"]),
+      n_distinct(`Project code`[
+        Sector == "Agriculture, Fishing, Foresty"
+      ]),
     
     financial_sector_projects =
-      n_distinct(`Project code`[Sector == "Financial Sector"]),
+      n_distinct(`Project code`[
+        Sector == "Financial Sector"
+      ]),
     
     other_sector_projects =
-      n_distinct(`Project code`[Sector == "Other"]),
+      n_distinct(`Project code`[
+        Sector == "Other"
+      ]),
     
     # financial aggregates
     budget_total =
@@ -780,13 +836,15 @@ dream_adm3 <- dream %>%
       sum(`Committed funding, ₴`, na.rm = TRUE),
     
     contract_total =
-      sum(as.numeric(gsub("-", "", `Contract value, ₴`)), 
-          na.rm = TRUE),
+      sum(
+        as.numeric(gsub("-", "", `Contract value, ₴`)),
+        na.rm = TRUE
+      ),
     
     .groups = "drop"
   )
 
-# write.csv(dream_adm3,  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/dream_adm3.csv",
+# write.csv(sf::st_drop_geometry(dream_adm3),  "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/dream_adm3.csv",
 #           row.names = FALSE)
 
 
@@ -3972,37 +4030,36 @@ gravity <- subset(gravity, select = c(year, country_o, iso3_o, dynamic_code_o, c
 
 frontline <- st_read("C:/Users/wiedmann4/Dropbox/UkraineInvestment/Figures/frontline.gpkg")
 
+# reload adm2 and 3 in case they have lost their sf ability
+
 # Ensure same CRS
-adm2 <- st_transform(adm2, st_crs(frontline))
-#adm3 <- st_transform(adm3, st_crs(frontline))
+#adm2 <- st_transform(adm2, st_crs(frontline))
+adm3 <- st_transform(adm3, st_crs(frontline))
 
 # ADM2 distances
-adm2_dist <- adm2 %>%
-  st_centroid() %>%
-  mutate(
-    dist_adm2_km =
-      as.numeric(st_distance(geometry, frontline)) / 1000
-  ) %>%
-  st_drop_geometry() %>%
-  select(ADM2_EN, dist_adm2_km)
+# adm2_dist <- adm2 %>%
+#   st_centroid() %>%
+#   mutate(
+#     dist_adm2_km =
+#       as.numeric(st_distance(geometry, frontline)) / 1000
+#   ) %>%
+#   st_drop_geometry() %>%
+#   select(ADM2_EN, dist_adm2_km)
 
 # st_write(adm2_dist, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/adm2_dist.csv",
 #          delete_dsn = T)
 
 # ADM3 distances
-# adm3 <- adm3 %>%
-#   mutate(
-#     dist_adm3_km =
-#       as.numeric(
-#         st_distance(
-#           st_centroid(geometry),
-#           frontline
-#         )) / 1000)
-# 
-# adm3 <- adm3 %>%
-#   left_join(adm2_dist, by = "ADM2_EN")
+adm3_dist <- adm3 %>%
+  st_centroid() %>%
+  mutate(
+    dist_adm3_km =
+      as.numeric(st_distance(geometry, frontline)) / 1000
+  ) %>%
+  st_drop_geometry() %>%
+  select(ADM3_EN, dist_adm3_km)
 
-# st_write(adm3, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/adm3.csv",
+# st_write(adm3_dist, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/adm3_dist.csv",
 #         delete_dsn = T)
 
 #============================
@@ -4037,16 +4094,78 @@ viina <- bind_rows(
   viina26
 )
 
+viina <- viina %>%
+  mutate(
+    date = as.character(date),
+    Year = as.integer(substr(date, 1, 4)),
+    Month = as.integer(substr(date, 5, 6)),
+    YearMonth = paste0(
+      Year,
+      "-",
+      sprintf("%02d", Month)
+    )
+  )
+
+# pull correct administrative names from adm3 (viina uses old names)
+
+# ensure same CRS
+adm3 <- st_transform(adm3, st_crs(viina))
+
+# derive current administrative units from coordinates
+viina <- st_join(
+  viina,
+  adm3 %>%
+    select(ADM1_EN, ADM2_EN, ADM3_EN),
+  join = st_within,
+  left = TRUE
+)
+
+viina <- viina %>%
+  select(
+    -ADM1_NAME,
+    -ADM1_CODE,
+    -ADM2_NAME,
+    -ADM2_CODE
+  )
+
+# remove the unmatched names, e.g. Crimea, Chernobyl and Sevastopol)
+
+viina <- viina %>%
+  filter(!is.na(ADM3_EN))
+
+# Assigning each event to an ADM3/community level
+
+viina_monthly <- viina %>%
+  filter(!is.na(ADM3_EN)) %>%
+  st_drop_geometry() %>%
+  group_by(
+    YearMonth,
+    ADM1_EN,
+    ADM2_EN,
+    ADM3_EN
+  ) %>%
+  summarise(
+    war_events = n(),
+    .groups = "drop"
+  )
+
+viina_monthly <- viina_monthly %>%
+  filter(YearMonth >= "2023-09")
+
+# write.csv(sf::st_drop_geometry(viina_monthly), "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/viina_monthly.csv",
+#          row.names = F)
+
 # merge all years of VIINA together
 viina <- rbind(viina22, viina23, viina24, viina25, viina26)
 viina <- st_as_sf(viina, coords = c("longitude", "latitude"), crs = 4326)
 
 intersects <- st_intersects(viina, adm1)
 
+# exclude all events that are outside the ADM1 limits. There were some events 
+# outside Ukraine. 
+
 viina <- viina[lengths(st_intersects(viina, adm1)) > 0, ]
 
-world <- ne_countries(scale = "medium", returnclass = "sf")
-ukraine <- world[world$name == "Ukraine", ]
 ua_oblasts <- gadm(country = "UKR", level = 1, path = tempdir())
 ua_oblasts <- st_as_sf(ua_oblasts)
 
@@ -4111,37 +4230,37 @@ viina_labels <- viina %>%
   group_by(ADM1_NAME) %>%
   slice(1)
 
-# map_ua <- ggplot() +
-#      #geom_sf(data = ua_oblasts, fill = "antiquewhite", color = "black") +
-#      geom_sf(data = dreamadm1, fill = "grey", color = "black", linewidth = 0.3) +
-#      geom_sf(data = viina, aes(color = "Conflict events"), size = 2) +
-#      geom_sf(
-#        data = dream, 
-#        aes(color = "Reconstruction project ideas"), 
-#        size = 2
-#        ) +
-#      geom_text_repel(
-#        data = viina_labels,
-#        aes(x = X,
-#            y = Y,
-#            label = ADM1_NAME),
-#        size = 5,
-#        max.overlaps = Inf
-#        ) +
-#      scale_color_manual(
-#         name = "",
-#         values = c("Conflict events #" = "red",
-#                    "Reconstruction project ideas" = "green")
-#        ) +
-#      theme_minimal() +
-#      labs(
-#          title = "Conflict Data (VIINA) in Ukraine in 2026 (until June)",
-#          x = "Longitude",
-#          y = "Latitude"
-#        ) +
-#         theme(text = element_text(family = "sans"),
-#               legend.text = element_text(size = 12),
-#               legend.position = "bottom")
+map_ua <- ggplot() +
+     #geom_sf(data = ua_oblasts, fill = "antiquewhite", color = "black") +
+     geom_sf(data = dream_adm3, fill = "grey", color = "black", linewidth = 0.3) +
+     geom_sf(data = viina, aes(color = "Conflict events"), size = 2) +
+     geom_sf(
+       data = dream,
+       aes(color = "Reconstruction project ideas"),
+       size = 2
+       ) +
+     geom_text_repel(
+       data = viina_labels,
+       aes(x = X,
+           y = Y,
+           label = ADM1_NAME),
+       size = 5,
+       max.overlaps = Inf
+       ) +
+     scale_color_manual(
+        name = "",
+        values = c("Conflict events #" = "red",
+                   "Reconstruction project ideas" = "green")
+       ) +
+     theme_minimal() +
+     labs(
+         title = "Conflict Data (VIINA) in Ukraine in 2026 (until June)",
+         x = "Longitude",
+         y = "Latitude"
+       ) +
+        theme(text = element_text(family = "sans"),
+              legend.text = element_text(size = 12),
+              legend.position = "bottom")
 # 
 # ggsave(
 #   filename = "map_ua.png",

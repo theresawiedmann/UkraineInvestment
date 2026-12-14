@@ -1,8 +1,6 @@
-#========================
-# Simple OLS regression
-#========================
-
+#----------------------------
 # Read and prepare dataframes
+#----------------------------
 
 files <- list.files(
   "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel",
@@ -10,17 +8,113 @@ files <- list.files(
   full.names = TRUE
 )
 
-
 for (f in files) {
   
   df_name <- tools::file_path_sans_ext(basename(f))
   
   assign(
     df_name,
-    read.csv(f, stringsAsFactors = FALSE),
+    read.csv(f, stringsAsFactors = FALSE, row.names = NULL),
     envir = .GlobalEnv
   )
 }
+
+#------------------
+# Extensive Margin
+#------------------
+
+m_ext <- feglm(
+  any_project ~ war_events_l3 |
+    community_id + YearMonth,
+  family = binomial(),
+  data = panel1
+)
+
+etable(m_ext)
+
+#result: Conflict does not significantly affect whether a community receives 
+# any project at all. 88.8% of the communities have no newly created project.
+# Therefore, conflict intensity is not strongly related to whether a community
+# receives any project at all. 
+
+#------------------------------------------
+# Model 1: DREAM project count ~ War events
+#------------------------------------------
+
+m1 <- fepois(
+  project_count ~ war_events |
+    community_id+ YearMonth,
+  data = panel1
+)
+
+etable(m1)
+summary(m1)
+
+
+#------------------------------
+# Model 2: Lagged specification
+#------------------------------
+
+m2 <- fepois(
+  project_count ~ war_events_l3 |
+    community_id + YearMonth,
+  data = panel1
+)
+
+etable(m2)
+summary(m2)
+
+# further lags
+
+m3 <- fepois(
+  project_count ~ war_events_l6 |
+    community_id + YearMonth,
+  data = panel1
+)
+
+etable(m1, m2, m3)
+
+# Since the extensive margin does not show an effect (= no detectable relationship
+#with conflict), the effect appears to be on the intensive margin (= negative 
+# relationship between project creation and conflict).
+# Opposite to the extensive margin, conditional on project createn occurring, 
+# periods of higher conflict are associated with fewer projects. 
+
+
+#--------------------------------------
+# Model 3: including front line distance
+#--------------------------------------
+
+# Are projects allocated differently depending on how close a hromada is to the frontline?
+
+# check the correlation between distance and war events first
+cor(
+  panel2$war_events_l6,
+  panel2$dist_adm3_km,
+  use = "complete.obs"
+)
+# -0.111
+
+# Holding constant nationwide monthly factors, do communities farther from the 
+# frontline receive more or fewer new projects?
+m4 <- fepois(
+  project_count ~ log(dist_adm3_km + 1) |
+    YearMonth,
+  data = panel2
+)
+
+etable(m1, m2, m3, m4)
+
+
+
+
+
+
+
+
+
+
+
 
 
 # Regional GDP goes up until 2021, 
@@ -36,8 +130,24 @@ panel_rgdp <- panel %>%
 panel_short <- panel_rgdp %>%
   filter(Year >= 2023)
 
-# break down the panel for better handling (exclude sector specific vars, geographics, census 2001)
+# since some ADM3 names exist in multiple raions, a unique identifier needs to be
+# introduced. 
 
+panel_short <- panel_short %>%
+  mutate(
+    ADM3_ID = interaction(
+      ADM1_EN,
+      ADM2_EN,
+      ADM3_EN,
+      drop = TRUE
+    )
+  )
+
+
+write.csv(panel_short, "C:/Users/wiedmann4/Dropbox/UkraineInvestment/Temp/Panel/panel_short.csv",
+          row.names = F)
+
+# break down the panel for better handling (exclude sector specific vars, geographics, census 2001)
 
 panel_reduced <- panel_short %>%
   select(
@@ -76,10 +186,13 @@ panel_reduced <- panel_short %>%
     active_to_unsuccessful,
     pending_to_cancelled,
     pending_to_unsuccessful,
-    dist_adm2_km
+    dist_adm3_km
   )
 
-panel_adm2 <- panel_reduced %>%
+panel_adm3
+
+
+<- panel_reduced %>%
   group_by(Year, ADM1_EN, ADM2_EN) %>%
   summarise(
     wardummy = first(wardummy),
